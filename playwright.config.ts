@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
+  // Keep the portfolio suite isolated from older learning experiments.
   testDir: './tests/portfolio',
   fullyParallel: true,
   forbidOnly: isCI,
@@ -16,7 +17,7 @@ export default defineConfig({
   ],
   outputDir: 'test-results',
   use: {
-    baseURL: process.env.BASE_URL ?? 'https://demo.playwright.dev/todomvc',
+    baseURL: process.env.BASE_URL ?? 'https://demo.playwright.dev',
     actionTimeout: 10_000,
     navigationTimeout: 20_000,
     screenshot: 'only-on-failure',
