@@ -74,7 +74,7 @@ const failures = testCases.filter((test) =>
 if (failures.length) {
   lines.push('### Failed test cases', '', '| Test | File | Failure |', '|---|---|---|');
   for (const test of failures) {
-    const clean = (value) => String(value).replace(/\\s+/g, ' ').replace(/\\|/g, '\\|').slice(0, 240);
+    const clean = (value) => String(value).replace(/\s+/g, ' ').replace(/\\|/g, '\\|').slice(0, 240);
     lines.push(`| ${clean(test.title)} | ${clean(test.file)} | ${clean(test.error || test.status)} |`);
   }
   lines.push('');
@@ -83,7 +83,7 @@ if (failures.length) {
 }
 
 if (runUrl) lines.push(`[Open workflow run and download HTML report / traces](${runUrl})`, '');
-const markdown = lines.join('\\n');
+const markdown = lines.join('\n');
 
 if (summaryPath) fs.appendFileSync(summaryPath, markdown);
 console.log(markdown);
