@@ -37,7 +37,7 @@ A portfolio-grade UI automation framework built with **Playwright Test** and **T
 
 ## Prerequisites
 
-- Node.js 20 or later
+- Node.js 22, 24, or 26
 - npm
 - Git
 
@@ -52,9 +52,13 @@ npm run typecheck
 npm test
 ```
 
-The default test target is the public demo at `https://demo.playwright.dev/todomvc`. Override it by setting `BASE_URL` in your shell.
+The default target is `https://demo.playwright.dev/todomvc`. Set `BASE_URL` to the host of another compatible TodoMVC application, for example:
 
-### Run tests
+```bash
+BASE_URL=https://demo.playwright.dev npm test
+```
+
+## Run tests
 
 ```bash
 npm test
@@ -64,7 +68,6 @@ npm run test:webkit
 npm run test:headed
 npm run test:ui
 npm run test:debug
-npm run test:ci
 npm run typecheck
 npm run report
 ```
@@ -77,18 +80,12 @@ npx playwright install chromium firefox webkit
 
 ## Configuration
 
-- `BASE_URL`: target application base URL
+- `BASE_URL`: host of the target TodoMVC application
 - CI-aware retries and worker limits
 - Browser-specific projects for Chromium, Firefox, and WebKit
 - Trace, screenshot, and video capture on failure
 - HTML report output in `playwright-report/`
 - Test artifacts in `test-results/`
-
-Example:
-
-```bash
-BASE_URL=https://demo.playwright.dev/todomvc npm test
-```
 
 ## CI/CD
 
@@ -125,4 +122,4 @@ The original learning tests under `tests/mytests` and `tests-examples` are retai
 
 ## License
 
-Add an explicit license before accepting external contributions or reusing this framework commercially.
+The package currently retains its existing ISC license metadata. Add or confirm the repository's license file before accepting external contributions or reusing this framework commercially.
