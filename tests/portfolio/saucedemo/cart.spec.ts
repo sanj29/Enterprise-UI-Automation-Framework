@@ -4,7 +4,7 @@ test.describe('SauceDemo | Shopping cart', () => {
   test.beforeEach(async ({ loginPage, page }) => {
     await loginPage.open();
     await loginPage.login();
-    await expect(page.getByTestId('inventory-container')).toBeVisible();
+    await expect(page.locator('.inventory_container')).toBeVisible();
   });
 
   test('SD-004 [P0] adds one product to the cart', async ({ inventoryPage, cartPage }) => {
@@ -35,6 +35,6 @@ test.describe('SauceDemo | Shopping cart', () => {
     await cartPage.removeProduct('Sauce Labs Backpack');
     await cartPage.expectProductCount(1);
     await cartPage.expectProduct('Sauce Labs Bike Light');
-    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
+    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
   });
 });
