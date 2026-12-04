@@ -65,8 +65,6 @@ The TodoMVC suite demonstrates adding, completing, filtering, and persisting tas
 
 Base URL: `https://www.saucedemo.com/`
 
-The SauceDemo suite covers the following critical journeys:
-
 | Scenario ID | Priority | Coverage |
 |---|---|---|
 | SD-001 | P0 | Successful login |
@@ -83,7 +81,7 @@ The SauceDemo suite covers the following critical journeys:
 | SD-012 | P1 | Logout and block direct access to inventory |
 | SD-E2E-001 | P0 | Full purchase journey from login to confirmation |
 
-The checkout validation scenario is split into separate tests for first name, last name, and postal code. The full purchase journey adds two products, validates the cart and totals, finishes checkout, and verifies confirmation.
+Checkout validation is split into separate tests for first name, last name, and postal code.
 
 ## Prerequisites
 
@@ -105,9 +103,6 @@ npm test
 ## Run tests
 
 ```bash
-# Full portfolio regression
-npm test
-
 # P0 smoke scenarios only
 npm run test:smoke
 
@@ -127,35 +122,21 @@ npm run typecheck
 npm run report
 ```
 
-Install all browser binaries locally with:
-
-```bash
-npx playwright install chromium firefox webkit
-```
-
 ## Configuration and test credentials
 
-SauceDemo uses its public demo account by default. Override the values through environment variables when needed:
+SauceDemo's public demo credentials are used by default. Override through environment variables:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SAUCEDEMO_BASE_URL` | `https://www.saucedemo.com/` | SauceDemo application URL |
-| `SAUCEDEMO_USERNAME` | `standard_user` | Default happy-path account |
+| `SAUCEDEMO_BASE_URL` | `https://www.saucedemo.com/` | Application URL |
+| `SAUCEDEMO_USERNAME` | `standard_user` | Happy-path account |
 | `SAUCEDEMO_PASSWORD` | `secret_sauce` | Public demo password |
 
-Example:
-
-```bash
-SAUCEDEMO_USERNAME=standard_user SAUCEDEMO_PASSWORD=secret_sauce npm run test:smoke
-```
-
-Do not commit private credentials, access tokens, or customer data. Use GitHub Actions secrets for any non-public environment.
+Never commit private credentials, access tokens, or customer data. Use GitHub Actions secrets for non-public environments.
 
 ## CI/CD
 
-GitHub Actions runs the portfolio suite against Chromium, Firefox, and WebKit. Each browser job installs its required browser dependencies, runs TypeScript checks and dependency auditing, executes the matching Playwright project, and uploads the HTML report and test results as workflow artifacts.
-
-See [the Playwright workflow](.github/workflows/playwright.yml).
+GitHub Actions runs the portfolio suite against Chromium, Firefox, and WebKit. Each job performs a clean `npm ci`, dependency audit, TypeScript check, browser installation, and test execution, then uploads HTML reports and test artifacts.
 
 ## Design principles
 
@@ -166,29 +147,25 @@ See [the Playwright workflow](.github/workflows/playwright.yml).
 5. Keep test data deterministic and independent.
 6. Validate business outcomes, not only element visibility.
 7. Preserve traces and reports to make failures diagnosable.
-8. Keep smoke checks fast and regression coverage comprehensive.
 
 ## Pull request acceptance criteria
 
-- [x] Framework configuration and TypeScript strict mode
-- [x] Page Object Model and reusable custom fixtures
-- [x] Portfolio test suite isolated from legacy learning examples
-- [x] Chromium, Firefox, and WebKit browser projects
+- [x] Strict TypeScript configuration, page objects, and reusable fixtures
+- [x] Portfolio test suite isolated from legacy examples
+- [x] Chromium, Firefox, and WebKit projects
 - [x] TodoMVC regression coverage
 - [x] SauceDemo P0 and P1 scenario implementation
 - [x] Smoke and full regression commands
-- [x] CI execution with failure diagnostics and retained artifacts
-- [x] README setup, configuration, architecture, and scenario documentation
-- [ ] Current dependency lockfile with no high/critical npm audit findings
-- [ ] Clean install, TypeScript check, and all cross-browser tests passing on the final PR commit
+- [x] CI reporting and failure artifacts
+- [ ] Final-commit clean install, audit, TypeScript check, and all-browser tests green
 - [ ] Human review and approval before merge
 
-A green run on an earlier commit is not final acceptance evidence. Review the checks attached to the latest PR commit before merging.
+A green run on an earlier commit is not final acceptance evidence. Review checks attached to the latest PR commit before merge.
 
 ## Existing learning examples
 
-The original learning tests under `tests/mytests` and `tests-examples` are retained for reference. The portfolio CI suite is intentionally scoped to `tests/portfolio` so older examples do not interfere with repeatable CI execution.
+The original learning tests under `tests/mytests` and `tests-examples` remain for reference. CI is scoped to `tests/portfolio` so legacy examples do not interfere with repeatable execution.
 
 ## License
 
-The package currently retains its existing ISC license metadata. Add or confirm the repository's license file before accepting external contributions or reusing this framework commercially.
+The package retains its existing ISC license metadata. Confirm the repository's license file before accepting external contributions or using the framework commercially.
