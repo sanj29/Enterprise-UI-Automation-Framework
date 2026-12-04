@@ -1,42 +1,36 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../../../../pages/saucedemo/LoginPage';
-import { InventoryPage } from '../../../../../pages/saucedemo/InventoryPage';
-import { CartPage } from '../../../../../pages/saucedemo/CartPage';
-import { CheckoutPage } from '../../../../../pages/saucedemo/CheckoutPage';
+import { test, expect } from '../../../../fixtures/test';
 
-test('SD-E2E-001 [P0] completes a customer purchase from login to confirmation', async ({ page }) => {
-  const login = new LoginPage(page);
-  const inventory = new InventoryPage(page);
-  const cart = new CartPage(page);
-  const checkout = new CheckoutPage(page);
+test('SD-E2E-001 [P0] completes a customer purchase from login to confirmation', async ({
+  page, loginPage, inventoryPage, cartPage, checkoutPage,
+}) => {
+  await loginPage.open();
+  await loginPage.login();
+  await inventoryPage.expectLoaded();
 
-  await login.open();
-  await login.login();
-  await inventory.expectLoaded();
+  await inventoryPage.addProduct('Sauce Labs Backpack');
+  await inventoryPage.addProduct('Sauce Labs Bike Light');
+  await expect(inventoryPage.cartBadge).toHaveText('2');
 
-  await inventory.addProduct('Sauce Labs Backpack');
-  await inventory.addProduct('Sauce Labs Bike Light');
-  await expect(inventory.cartBadge).toHaveText('2');
+  await inventoryPage.openCart();
+  await cartPage.expectProductCount(2);
+  await cartPage.expectProduct('Sauce Labs Backpack');
+  await cartPage.expectProduct('Sauce Labs Bike Light');
+  await cartPage.proceedToCheckout();
 
-  await inventory.openCart();
-  await cart.expectProductCount(2);
-  await cart.expectProduct('Sauce Labs Backpack');
-  await cart.expectProduct('Sauce Labs Bike Light');
-  await cart.proceedToCheckout();
-
-  await checkout.fillCustomerInformation({
+  await checkoutPage.fillCustomerInformation({
     firstName: 'QA',
     lastName: 'Architect',
     postalCode: '201301',
   });
-  await checkout.continueToOverview();
+  await checkoutPage.continueToOverview();
 
-  const subtotal = await checkout.subtotal();
-  const tax = await checkout.tax();
-  const total = await checkout.total();
+  const subtotal = await checkoutPage.subtotal();
+  const tax = await checkoutPage.tax();
+  const total = await checkoutPage.total();
   expect(subtotal).toBeGreaterThan(0);
   expect(total).toBeCloseTo(subtotal + tax, 2);
 
-  await checkout.finishOrder();
-  await checkout.expectOrderComplete();
+  await checkoutPage.finishOrder();
+  await checkoutPage.expectOrderComplete();
+  await expect(page.getByText('Your order has been dispatched')).toBeVisible();
 });
