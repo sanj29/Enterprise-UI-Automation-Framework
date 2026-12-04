@@ -10,28 +10,28 @@ export class InventoryPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.inventoryItems = page.getByTestId('inventory-item');
-    this.productNames = page.locator('[data-test="inventory-item-name"]');
-    this.productPrices = page.locator('[data-test="inventory-item-price"]');
-    this.sortDropdown = page.getByTestId('product-sort-container');
-    this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+    this.inventoryItems = page.locator('.inventory_item');
+    this.productNames = page.locator('.inventory_item_name');
+    this.productPrices = page.locator('.inventory_item_price');
+    this.sortDropdown = page.locator('[data-test="product_sort_container"]');
+    this.cartBadge = page.locator('.shopping_cart_badge');
   }
 
   async expectLoaded(): Promise<void> {
-    await expect(this.page.getByText('Products', { exact: true })).toBeVisible();
+    await expect(this.page.locator('.title')).toHaveText('Products');
     await expect(this.inventoryItems.first()).toBeVisible();
   }
 
-  private productSlug(name: string): string {
-    return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  private productCard(name: string): Locator {
+    return this.inventoryItems.filter({ has: this.page.getByText(name, { exact: true }) });
   }
 
   async addProduct(name: string): Promise<void> {
-    await this.page.getByTestId(`add-to-cart-${this.productSlug(name)}`).click();
+    await this.productCard(name).getByRole('button', { name: 'Add to cart' }).click();
   }
 
   async removeProduct(name: string): Promise<void> {
-    await this.page.getByTestId(`remove-${this.productSlug(name)}`).click();
+    await this.productCard(name).getByRole('button', { name: 'Remove' }).click();
   }
 
   async sortBy(value: 'az' | 'za' | 'lohi' | 'hilo'): Promise<void> {
@@ -48,6 +48,6 @@ export class InventoryPage extends BasePage {
   }
 
   async openCart(): Promise<void> {
-    await this.page.getByTestId('shopping-cart-link').click();
+    await this.page.locator('.shopping_cart_link').click();
   }
 }
