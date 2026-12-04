@@ -74,7 +74,7 @@ const failures = testCases.filter((test) =>
 if (failures.length) {
   lines.push('### Failed test cases', '', '| Test | File | Failure |', '|---|---|---|');
   for (const test of failures) {
-    const clean = (value) => String(value).replace(/\s+/g, ' ').replace(/\\|/g, '\\|').slice(0, 240);
+    const clean = (value) => String(value).replaceAll('|', '/').replace(/\s+/g, ' ').slice(0, 240);
     lines.push(`| ${clean(test.title)} | ${clean(test.file)} | ${clean(test.error || test.status)} |`);
   }
   lines.push('');
