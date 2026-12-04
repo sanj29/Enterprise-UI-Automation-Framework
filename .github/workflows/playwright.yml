@@ -39,6 +39,11 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.project }}
       - name: Run portfolio tests
         run: npm run test:ci -- --project=${{ matrix.project }}
+      - name: Publish test execution summary
+        if: always()
+        env:
+          PLAYWRIGHT_PROJECT: ${{ matrix.project }}
+        run: node scripts/ci-summary.mjs
       - name: Upload Playwright report and test artifacts
         if: always()
         uses: actions/upload-artifact@v4
