@@ -116,6 +116,20 @@ See [the Playwright workflow](.github/workflows/playwright.yml).
 - [ ] Dependency refresh and verified lockfile update
 - [ ] CI execution evidence and demo screenshots
 
+## Pull request acceptance criteria
+
+- [x] Framework configuration and TypeScript strict mode
+- [x] Page Object Model and reusable custom fixtures
+- [x] Portfolio test suite isolated from legacy learning examples
+- [x] Chromium, Firefox, and WebKit browser projects
+- [x] CI execution with failure diagnostics and retained artifacts
+- [x] Node.js 22 CI runtime
+- [ ] Current dependency lockfile with no high/critical npm audit findings
+- [ ] Clean `npm ci`, TypeScript type check, and all cross-browser tests passing on the final PR commit
+- [ ] Human review and approval before merge
+
+The final three technical checks are enforced by GitHub Actions. A green run on an earlier commit is not considered final acceptance evidence; review the checks attached to the latest PR commit.
+
 ## Existing examples
 
 The original learning tests under `tests/mytests` and `tests-examples` are retained for reference. The portfolio CI suite is intentionally scoped to `tests/portfolio` so legacy examples that use manual browser launches or external demo credentials do not interfere with repeatable CI execution.
