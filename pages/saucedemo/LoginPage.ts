@@ -9,14 +9,15 @@ export class LoginPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.usernameInput = page.getByTestId('username');
-    this.passwordInput = page.getByTestId('password');
-    this.loginButton = page.getByTestId('login-button');
-    this.errorMessage = page.getByTestId('error');
+    this.usernameInput = page.getByRole('textbox', { name: 'Username' });
+    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
+    this.loginButton = page.getByRole('button', { name: 'Login', exact: true });
+    this.errorMessage = page.locator('[data-test="error"]');
   }
 
   async open(): Promise<void> {
     await this.page.goto(process.env.SAUCEDEMO_BASE_URL ?? 'https://www.saucedemo.com/');
+    await expect(this.page.getByRole('heading', { name: 'Swag Labs' })).toBeVisible();
     await expect(this.loginButton).toBeVisible();
   }
 
