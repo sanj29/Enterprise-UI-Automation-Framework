@@ -17,12 +17,12 @@ export class CheckoutPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.firstNameInput = page.getByTestId('firstName');
-    this.lastNameInput = page.getByTestId('lastName');
-    this.postalCodeInput = page.getByTestId('postalCode');
-    this.continueButton = page.getByTestId('continue');
-    this.finishButton = page.getByTestId('finish');
-    this.errorMessage = page.getByTestId('error');
+    this.firstNameInput = page.getByRole('textbox', { name: 'First Name' });
+    this.lastNameInput = page.getByRole('textbox', { name: 'Last Name' });
+    this.postalCodeInput = page.getByRole('textbox', { name: 'Zip/Postal Code' });
+    this.continueButton = page.getByRole('button', { name: 'Continue', exact: true });
+    this.finishButton = page.getByRole('button', { name: 'Finish', exact: true });
+    this.errorMessage = page.locator('[data-test="error"]');
   }
 
   async fillCustomerInformation(customer: CheckoutCustomer): Promise<void> {
@@ -36,17 +36,17 @@ export class CheckoutPage extends BasePage {
   }
 
   async subtotal(): Promise<number> {
-    const text = await this.page.locator('[data-test="subtotal-label"]').textContent();
+    const text = await this.page.locator('.summary_subtotal_label').textContent();
     return Number(text?.replace(/[^0-9.]/g, ''));
   }
 
   async tax(): Promise<number> {
-    const text = await this.page.locator('[data-test="tax-label"]').textContent();
+    const text = await this.page.locator('.summary_tax_label').textContent();
     return Number(text?.replace(/[^0-9.]/g, ''));
   }
 
   async total(): Promise<number> {
-    const text = await this.page.locator('[data-test="total-label"]').textContent();
+    const text = await this.page.locator('.summary_total_label').textContent();
     return Number(text?.replace(/[^0-9.]/g, ''));
   }
 
@@ -55,6 +55,6 @@ export class CheckoutPage extends BasePage {
   }
 
   async expectOrderComplete(): Promise<void> {
-    await expect(this.page.getByTestId('complete-header')).toHaveText('Thank you for your order!');
+    await expect(this.page.locator('.complete-header')).toHaveText('Thank you for your order!');
   }
 }
