@@ -12,7 +12,7 @@ export class TodoPage extends BasePage {
   }
 
   async open(): Promise<void> {
-    await this.navigate('/');
+    await this.navigate('/todomvc');
     await expect(this.newTodoInput).toBeVisible();
   }
 
