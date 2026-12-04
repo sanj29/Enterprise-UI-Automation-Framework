@@ -1,6 +1,6 @@
 import { test, expect } from '../../../../fixtures/test';
 
-test('SD-E2E-001 [P0] completes a customer purchase from login to confirmation', async ({
+test('SD-007 / SD-E2E-001 [P0] completes a customer purchase from login to confirmation', async ({
   page, loginPage, inventoryPage, cartPage, checkoutPage,
 }) => {
   await loginPage.open();
