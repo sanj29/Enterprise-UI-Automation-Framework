@@ -8,7 +8,7 @@ export class CartPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.cartItems = page.locator('.cart_item');
-    this.checkoutButton = page.getByTestId('checkout');
+    this.checkoutButton = page.getByRole('button', { name: 'Checkout', exact: true });
   }
 
   async expectProduct(name: string): Promise<void> {
@@ -20,8 +20,8 @@ export class CartPage extends BasePage {
   }
 
   async removeProduct(name: string): Promise<void> {
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    await this.page.getByTestId(`remove-${slug}`).click();
+    const item = this.cartItems.filter({ hasText: name });
+    await item.getByRole('button', { name: 'Remove', exact: true }).click();
   }
 
   async proceedToCheckout(): Promise<void> {
