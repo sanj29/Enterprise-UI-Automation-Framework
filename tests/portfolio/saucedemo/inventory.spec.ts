@@ -1,10 +1,10 @@
 import { test, expect } from '../../../fixtures/test';
 
 test.describe('SauceDemo | Product inventory', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async ({ loginPage, inventoryPage }) => {
     await loginPage.open();
     await loginPage.login();
-    await expect(page.getByTestId('inventory-container')).toBeVisible();
+    await inventoryPage.expectLoaded();
   });
 
   test('SD-009 [P1] sorts products by name A to Z and Z to A', async ({ inventoryPage }) => {
