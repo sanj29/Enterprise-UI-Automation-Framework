@@ -14,7 +14,7 @@
     "test:debug": "playwright test --debug",
     "typecheck": "tsc --noEmit",
     "report": "playwright show-report",
-    "test:smoke": "playwright test --grep \"\\\\[P0\\\\]\"",
+    "test:smoke": "playwright test --grep '\\[P0\\]'",
     "test:regression": "playwright test"
   },
   "keywords": [
