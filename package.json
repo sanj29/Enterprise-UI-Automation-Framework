@@ -2,7 +2,7 @@
   "name": "enterprise-playwright-typescript",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio-grade Playwright TypeScript UI automation framework with POM, fixtures, cross-browser testing and CI/CD.",
+  "description": "Portfolio-grade Playwright TypeScript UI automation framework with POM, cross-browser testing and CI/CD.",
   "scripts": {
     "test": "playwright test",
     "test:ci": "playwright test",
@@ -26,9 +26,9 @@
   ],
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.49.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^22.10.5",
-    "playwright": "^1.49.1",
+    "playwright": "^1.65.2",
     "typescript": "^5.7.2"
   }
 }
