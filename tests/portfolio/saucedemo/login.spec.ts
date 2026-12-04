@@ -23,15 +23,15 @@ test.describe('SauceDemo | Authentication', () => {
   test('SD-012 [P1] logs out and blocks direct access to inventory', async ({ page, loginPage }) => {
     await loginPage.open();
     await loginPage.login();
-    await expect(page.getByTestId('inventory-container')).toBeVisible();
+    await expect(page.locator('.inventory_container')).toBeVisible();
 
     await page.getByRole('button', { name: 'Open Menu' }).click();
-    await page.getByTestId('logout-sidebar-link').click();
+    await page.getByRole('link', { name: 'Logout', exact: true }).click();
     await expect(loginPage.loginButton).toBeVisible();
 
     const baseUrl = process.env.SAUCEDEMO_BASE_URL ?? 'https://www.saucedemo.com/';
     await page.goto(new URL('/inventory.html', baseUrl).toString());
     await expect(loginPage.loginButton).toBeVisible();
-    await expect(page.getByTestId('inventory-container')).toHaveCount(0);
+    await expect(page.locator('.inventory_container')).toHaveCount(0);
   });
 });
