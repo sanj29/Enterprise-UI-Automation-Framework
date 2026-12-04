@@ -8,7 +8,9 @@ on:
   pull_request:
     branches:
       - master
-  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   e2e:
@@ -28,7 +30,11 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm install
+      - name: Check dependency security
+        run: npm audit --audit-level=high
+      - name: TypeScript type check
+        run: npm run typecheck
       - name: Install Playwright browser
         run: npx playwright install --with-deps ${{ matrix.project }}
       - name: Run portfolio tests
