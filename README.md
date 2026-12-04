@@ -1,20 +1,26 @@
 # Enterprise Playwright TypeScript Framework
 
-A portfolio-grade UI automation framework built with **Playwright Test** and **TypeScript**. It demonstrates maintainable test architecture, reusable page objects and fixtures, cross-browser execution, actionable reporting, and CI automation.
+A portfolio-grade UI automation framework built with **Playwright Test** and **TypeScript**. It demonstrates maintainable test architecture, reusable page objects and fixtures, cross-browser execution, business-critical end-to-end testing, actionable reporting, and CI automation.
 
-> This repository is a demonstration project. It uses the public Playwright TodoMVC demo application and contains no production credentials or private test data.
+The portfolio currently covers two applications:
+- **TodoMVC** for core UI automation patterns.
+- **SauceDemo / Swag Labs** for an end-to-end e-commerce customer journey.
 
 ## What this framework demonstrates
 
-- TypeScript-first Playwright Test setup
+- Strict TypeScript and Playwright Test configuration
 - Page Object Model with a shared base page
-- Custom Playwright fixtures for dependency injection
+- Custom Playwright fixtures for page-object dependency injection
 - Chromium, Firefox, and WebKit projects
+- Smoke and full regression execution profiles
+- Authentication positive and negative testing
+- E-commerce inventory, cart, checkout, and order confirmation flows
+- Checkout business-rule and monetary total validation
 - Parallel execution and CI retry strategy
 - Screenshots, video, and trace capture on failures
 - HTML and list reporting
 - GitHub Actions cross-browser pipeline
-- A focused portfolio test suite isolated from legacy learning examples
+- Portfolio test suite isolated from older learning experiments
 
 ## Architecture
 
@@ -24,20 +30,64 @@ A portfolio-grade UI automation framework built with **Playwright Test** and **T
 ├── fixtures/test.ts
 ├── pages/
 │   ├── BasePage.ts
-│   └── TodoPage.ts
+│   ├── TodoPage.ts
+│   └── saucedemo/
+│       ├── LoginPage.ts
+│       ├── InventoryPage.ts
+│       ├── CartPage.ts
+│       └── CheckoutPage.ts
 ├── tests/
-│   ├── portfolio/todo.spec.ts
-│   ├── mytests/              # Existing learning examples; not in portfolio CI suite
+│   ├── portfolio/
+│   │   ├── todo/todo.spec.ts
+│   │   └── saucedemo/
+│   │       ├── login.spec.ts
+│   │       ├── inventory.spec.ts
+│   │       ├── cart.spec.ts
+│   │       ├── checkout.spec.ts
+│   │       └── e2e/complete-purchase.spec.ts
+│   ├── mytests/              # Existing learning examples; excluded from portfolio CI
 │   └── example.spec.ts
-├── tests-examples/           # Original Playwright TodoMVC learning sample
+├── tests-examples/           # Original Playwright learning sample
 ├── playwright.config.ts
 ├── package.json
 └── tsconfig.json
 ```
 
+## Applications under test
+
+### TodoMVC
+
+Base URL: `https://demo.playwright.dev/todomvc`
+
+The TodoMVC suite demonstrates adding, completing, filtering, and persisting tasks.
+
+### SauceDemo (Swag Labs)
+
+Base URL: `https://www.saucedemo.com/`
+
+The SauceDemo suite covers the following critical journeys:
+
+| Scenario ID | Priority | Coverage |
+|---|---|---|
+| SD-001 | P0 | Successful login |
+| SD-002 | P0 | Locked-out user cannot log in |
+| SD-003 | P0 | Invalid credentials are rejected |
+| SD-004 | P0 | Add a single product to cart |
+| SD-005 | P0 | Add multiple products and verify cart contents |
+| SD-006 | P0 | Remove a product and verify cart state |
+| SD-007 | P0 | Complete a customer purchase |
+| SD-008 | P0 | Validate subtotal, tax, and total |
+| SD-009 | P1 | Sort product names A–Z and Z–A |
+| SD-010 | P1 | Sort product prices low–high and high–low |
+| SD-011 | P1 | Validate each required checkout field |
+| SD-012 | P1 | Logout and block direct access to inventory |
+| SD-E2E-001 | P0 | Full purchase journey from login to confirmation |
+
+The checkout validation scenario is split into separate tests for first name, last name, and postal code. The full purchase journey adds two products, validates the cart and totals, finishes checkout, and verifies confirmation.
+
 ## Prerequisites
 
-- Node.js 22, 24, or 26
+- Node.js 22 or later
 - npm
 - Git
 
@@ -52,19 +102,24 @@ npm run typecheck
 npm test
 ```
 
-The default target is `https://demo.playwright.dev/todomvc`. Set `BASE_URL` to the host of another compatible TodoMVC application, for example:
-
-```bash
-BASE_URL=https://demo.playwright.dev npm test
-```
-
 ## Run tests
 
 ```bash
+# Full portfolio regression
 npm test
+
+# P0 smoke scenarios only
+npm run test:smoke
+
+# Full regression (P0 + P1)
+npm run test:regression
+
+# Browser-specific runs
 npm run test:chromium
 npm run test:firefox
 npm run test:webkit
+
+# Developer tools
 npm run test:headed
 npm run test:ui
 npm run test:debug
@@ -78,18 +133,27 @@ Install all browser binaries locally with:
 npx playwright install chromium firefox webkit
 ```
 
-## Configuration
+## Configuration and test credentials
 
-- `BASE_URL`: host of the target TodoMVC application
-- CI-aware retries and worker limits
-- Browser-specific projects for Chromium, Firefox, and WebKit
-- Trace, screenshot, and video capture on failure
-- HTML report output in `playwright-report/`
-- Test artifacts in `test-results/`
+SauceDemo uses its public demo account by default. Override the values through environment variables when needed:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SAUCEDEMO_BASE_URL` | `https://www.saucedemo.com/` | SauceDemo application URL |
+| `SAUCEDEMO_USERNAME` | `standard_user` | Default happy-path account |
+| `SAUCEDEMO_PASSWORD` | `secret_sauce` | Public demo password |
+
+Example:
+
+```bash
+SAUCEDEMO_USERNAME=standard_user SAUCEDEMO_PASSWORD=secret_sauce npm run test:smoke
+```
+
+Do not commit private credentials, access tokens, or customer data. Use GitHub Actions secrets for any non-public environment.
 
 ## CI/CD
 
-GitHub Actions runs the portfolio suite against Chromium, Firefox, and WebKit. Each browser job installs its required browser dependencies, executes the matching Playwright project, and uploads the HTML report and test results as workflow artifacts.
+GitHub Actions runs the portfolio suite against Chromium, Firefox, and WebKit. Each browser job installs its required browser dependencies, runs TypeScript checks and dependency auditing, executes the matching Playwright project, and uploads the HTML report and test results as workflow artifacts.
 
 See [the Playwright workflow](.github/workflows/playwright.yml).
 
@@ -97,24 +161,12 @@ See [the Playwright workflow](.github/workflows/playwright.yml).
 
 1. Keep test intent readable and business-focused.
 2. Keep selectors and page interactions inside page objects.
-3. Use Playwright's built-in fixtures and browser lifecycle management.
+3. Use Playwright fixtures for page-object lifecycle and dependency injection.
 4. Prefer web-first assertions over fixed sleeps.
 5. Keep test data deterministic and independent.
-6. Preserve traces and reports to make failures diagnosable.
-
-## Current scope and next improvements
-
-- [x] Enterprise-oriented TypeScript configuration
-- [x] Page Object Model and custom fixtures
-- [x] Cross-browser Playwright projects
-- [x] CI workflow and failure artifacts
-- [x] Portfolio UI scenarios
-- [ ] API testing layer and API fixtures
-- [ ] Environment-specific configuration and secrets strategy
-- [ ] Test data builders and schema validation
-- [ ] Accessibility and visual regression examples
-- [ ] Dependency refresh and verified lockfile update
-- [ ] CI execution evidence and demo screenshots
+6. Validate business outcomes, not only element visibility.
+7. Preserve traces and reports to make failures diagnosable.
+8. Keep smoke checks fast and regression coverage comprehensive.
 
 ## Pull request acceptance criteria
 
@@ -122,17 +174,20 @@ See [the Playwright workflow](.github/workflows/playwright.yml).
 - [x] Page Object Model and reusable custom fixtures
 - [x] Portfolio test suite isolated from legacy learning examples
 - [x] Chromium, Firefox, and WebKit browser projects
+- [x] TodoMVC regression coverage
+- [x] SauceDemo P0 and P1 scenario implementation
+- [x] Smoke and full regression commands
 - [x] CI execution with failure diagnostics and retained artifacts
-- [x] Node.js 22 CI runtime
+- [x] README setup, configuration, architecture, and scenario documentation
 - [ ] Current dependency lockfile with no high/critical npm audit findings
-- [ ] Clean `npm ci`, TypeScript type check, and all cross-browser tests passing on the final PR commit
+- [ ] Clean install, TypeScript check, and all cross-browser tests passing on the final PR commit
 - [ ] Human review and approval before merge
 
-The final three technical checks are enforced by GitHub Actions. A green run on an earlier commit is not considered final acceptance evidence; review the checks attached to the latest PR commit.
+A green run on an earlier commit is not final acceptance evidence. Review the checks attached to the latest PR commit before merging.
 
-## Existing examples
+## Existing learning examples
 
-The original learning tests under `tests/mytests` and `tests-examples` are retained for reference. The portfolio CI suite is intentionally scoped to `tests/portfolio` so legacy examples that use manual browser launches or external demo credentials do not interfere with repeatable CI execution.
+The original learning tests under `tests/mytests` and `tests-examples` are retained for reference. The portfolio CI suite is intentionally scoped to `tests/portfolio` so older examples do not interfere with repeatable CI execution.
 
 ## License
 
