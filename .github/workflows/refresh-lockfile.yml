@@ -1,0 +1,42 @@
+name: Refresh Playwright Lockfile
+
+on:
+  push:
+    branches:
+      - 'portfolio/enterprise-playwright-foundation'
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-and-verify:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: portfolio/enterprise-playwright-foundation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate lockfile
+        run: npm install --package-lock-only
+      - name: Clean install from regenerated lockfile
+        run: npm ci
+      - name: Security audit
+        run: npm audit --audit-level=high
+      - name: TypeScript type check
+        run: npm run typecheck
+      - name: Install all Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Run complete portfolio suite
+        run: npm run test:ci
+      - name: Commit regenerated lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh Playwright dependency lockfile"
+            git push origin HEAD:portfolio/enterprise-playwright-foundation
+          fi
