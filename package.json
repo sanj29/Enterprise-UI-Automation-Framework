@@ -15,8 +15,16 @@
     "typecheck": "tsc --noEmit",
     "report": "playwright show-report"
   },
-  "keywords": ["playwright", "typescript", "test-automation", "qa-automation", "page-object-model", "github-actions", "cross-browser-testing"],
-  "license": "MIT",
+  "keywords": [
+    "playwright",
+    "typescript",
+    "test-automation",
+    "qa-automation",
+    "page-object-model",
+    "github-actions",
+    "cross-browser-testing"
+  ],
+  "license": "ISC",
   "devDependencies": {
     "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.5",
