@@ -17,7 +17,7 @@ export class LoginPage extends BasePage {
 
   async open(): Promise<void> {
     await this.page.goto(process.env.SAUCEDEMO_BASE_URL ?? 'https://www.saucedemo.com/');
-    await expect(this.page.getByRole('heading', { name: 'Swag Labs' })).toBeVisible();
+    await expect(this.page.locator('.login_logo')).toHaveText('Swag Labs');
     await expect(this.loginButton).toBeVisible();
   }
 
