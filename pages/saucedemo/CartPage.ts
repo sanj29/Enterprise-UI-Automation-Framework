@@ -7,7 +7,7 @@ export class CartPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.cartItems = page.locator('[data-test="inventory-item"]');
+    this.cartItems = page.locator('.cart_item');
     this.checkoutButton = page.getByTestId('checkout');
   }
 
