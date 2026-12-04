@@ -26,7 +26,7 @@ test.describe('SauceDemo | Authentication', () => {
     await expect(page.locator('.inventory_container')).toBeVisible();
 
     await page.getByRole('button', { name: 'Open Menu' }).click();
-    await page.getByRole('link', { name: 'Logout', exact: true }).click();
+    await page.getByRole('button', { name: 'Logout', exact: true }).click();
     await expect(loginPage.loginButton).toBeVisible();
 
     const baseUrl = process.env.SAUCEDEMO_BASE_URL ?? 'https://www.saucedemo.com/';
