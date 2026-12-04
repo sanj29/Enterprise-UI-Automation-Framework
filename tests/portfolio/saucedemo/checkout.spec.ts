@@ -1,51 +1,47 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../../../pages/saucedemo/LoginPage';
-import { InventoryPage } from '../../../../pages/saucedemo/InventoryPage';
-import { CartPage } from '../../../../pages/saucedemo/CartPage';
-import { CheckoutPage } from '../../../../pages/saucedemo/CheckoutPage';
+import { test, expect } from '../../../fixtures/test';
 
-async function openCheckout(page: import('@playwright/test').Page): Promise<CheckoutPage> {
-  const login = new LoginPage(page);
-  await login.open();
-  await login.login();
-  const inventory = new InventoryPage(page);
-  await inventory.addProduct('Sauce Labs Backpack');
-  await inventory.openCart();
-  const cart = new CartPage(page);
-  await cart.proceedToCheckout();
-  return new CheckoutPage(page);
+async function openCheckout(
+  loginPage: import('../../../pages/saucedemo/LoginPage').LoginPage,
+  inventoryPage: import('../../../pages/saucedemo/InventoryPage').InventoryPage,
+  cartPage: import('../../../pages/saucedemo/CartPage').CartPage,
+): Promise<void> {
+  await loginPage.open();
+  await loginPage.login();
+  await inventoryPage.addProduct('Sauce Labs Backpack');
+  await inventoryPage.openCart();
+  await cartPage.proceedToCheckout();
 }
 
 test.describe('SauceDemo | Checkout validation', () => {
-  test('SD-011 [P1] requires first name', async ({ page }) => {
-    const checkout = await openCheckout(page);
-    await checkout.fillCustomerInformation({ firstName: '', lastName: 'Tester', postalCode: '201301' });
-    await checkout.continueToOverview();
-    await expect(checkout.errorMessage).toContainText('First Name is required');
+  test('SD-011 [P1] requires first name', async ({ loginPage, inventoryPage, cartPage, checkoutPage }) => {
+    await openCheckout(loginPage, inventoryPage, cartPage);
+    await checkoutPage.fillCustomerInformation({ firstName: '', lastName: 'Tester', postalCode: '201301' });
+    await checkoutPage.continueToOverview();
+    await expect(checkoutPage.errorMessage).toContainText('First Name is required');
   });
 
-  test('SD-011 [P1] requires last name', async ({ page }) => {
-    const checkout = await openCheckout(page);
-    await checkout.fillCustomerInformation({ firstName: 'QA', lastName: '', postalCode: '201301' });
-    await checkout.continueToOverview();
-    await expect(checkout.errorMessage).toContainText('Last Name is required');
+  test('SD-011 [P1] requires last name', async ({ loginPage, inventoryPage, cartPage, checkoutPage }) => {
+    await openCheckout(loginPage, inventoryPage, cartPage);
+    await checkoutPage.fillCustomerInformation({ firstName: 'QA', lastName: '', postalCode: '201301' });
+    await checkoutPage.continueToOverview();
+    await expect(checkoutPage.errorMessage).toContainText('Last Name is required');
   });
 
-  test('SD-011 [P1] requires postal code', async ({ page }) => {
-    const checkout = await openCheckout(page);
-    await checkout.fillCustomerInformation({ firstName: 'QA', lastName: 'Tester', postalCode: '' });
-    await checkout.continueToOverview();
-    await expect(checkout.errorMessage).toContainText('Postal Code is required');
+  test('SD-011 [P1] requires postal code', async ({ loginPage, inventoryPage, cartPage, checkoutPage }) => {
+    await openCheckout(loginPage, inventoryPage, cartPage);
+    await checkoutPage.fillCustomerInformation({ firstName: 'QA', lastName: 'Tester', postalCode: '' });
+    await checkoutPage.continueToOverview();
+    await expect(checkoutPage.errorMessage).toContainText('Postal Code is required');
   });
 
-  test('SD-008 [P0] validates subtotal, tax and total in checkout overview', async ({ page }) => {
-    const checkout = await openCheckout(page);
-    await checkout.fillCustomerInformation({ firstName: 'QA', lastName: 'Architect', postalCode: '201301' });
-    await checkout.continueToOverview();
+  test('SD-008 [P0] validates subtotal, tax and total in checkout overview', async ({ loginPage, inventoryPage, cartPage, checkoutPage, page }) => {
+    await openCheckout(loginPage, inventoryPage, cartPage);
+    await checkoutPage.fillCustomerInformation({ firstName: 'QA', lastName: 'Architect', postalCode: '201301' });
+    await checkoutPage.continueToOverview();
 
-    const subtotal = await checkout.subtotal();
-    const tax = await checkout.tax();
-    const total = await checkout.total();
+    const subtotal = await checkoutPage.subtotal();
+    const tax = await checkoutPage.tax();
+    const total = await checkoutPage.total();
     expect(subtotal).toBeGreaterThan(0);
     expect(tax).toBeGreaterThan(0);
     expect(total).toBeCloseTo(subtotal + tax, 2);
