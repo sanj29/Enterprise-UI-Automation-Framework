@@ -45,6 +45,6 @@ test.describe('SauceDemo | Checkout validation', () => {
     expect(subtotal).toBeGreaterThan(0);
     expect(tax).toBeGreaterThan(0);
     expect(total).toBeCloseTo(subtotal + tax, 2);
-    await expect(page.getByTestId('finish')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Finish' })).toBeVisible();
   });
 });
