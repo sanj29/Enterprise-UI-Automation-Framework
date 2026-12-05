@@ -1,10 +1,12 @@
 # Enterprise UI Automation Framework
 
-[![Playwright Portfolio Tests](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml/badge.svg?branch=master)](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
+[![Playwright Portfolio Tests](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/workflows/playwright.yml/badge.svg?branch=master)](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
 ![Playwright](https://img.shields.io/badge/Playwright-TypeScript-2EAD33?logo=playwright&logoColor=white)
 ![Browsers](https://img.shields.io/badge/Browsers-Chromium%20%7C%20Firefox%20%7C%20WebKit-blue)
 
-A portfolio-focused UI automation framework built with **Playwright Test and TypeScript**. It demonstrates maintainable test architecture, reusable page objects and fixtures, cross-browser execution, business-oriented end-to-end coverage, diagnostic reporting, and CI automation.
+A scalable and maintainable UI test automation framework developed using **Playwright Test and TypeScript**. The framework follows the Page Object Model (POM) design pattern and uses reusable custom fixtures to support structured test development, execution, and maintenance. It supports cross-browser automation across **Chromium, Firefox, and WebKit**, with automated execution through GitHub Actions.
+
+The framework provides end-to-end coverage for authentication, product inventory, shopping cart, and checkout workflows, together with HTML and JSON reporting, screenshots, videos, and trace-based failure diagnostics.
 
 **Repository:** [sanj29/Learn_playwright_with_typescript](https://github.com/sanj29/Learn_playwright_with_typescript)
 
@@ -86,7 +88,7 @@ npm test
 
 ```bash
 npm run test:smoke       # P0 scenarios
-npm run test:regression  # Full portfolio regression
+npm run test:regression  # Full regression suite
 npm run test:chromium
 npm run test:firefox
 npm run test:webkit
@@ -109,7 +111,7 @@ The public SauceDemo credentials are for demonstration only. Do not store privat
 
 ## CI and reports
 
-The [Playwright GitHub Actions workflow](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml) runs separate Chromium, Firefox, and WebKit jobs. Each job installs dependencies, runs an audit and TypeScript check, installs its browser, executes the portfolio tests, publishes a job summary, and uploads report artifacts.
+The [Playwright GitHub Actions workflow](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml) runs separate Chromium, Firefox, and WebKit jobs. Each job installs dependencies, runs an audit and TypeScript check, installs its browser, executes the UI test suite, publishes a job summary, and uploads report artifacts.
 
 To inspect an execution:
 
@@ -125,7 +127,7 @@ To inspect an execution:
 
 - Follow-up: investigate and stabilize SD-009 and SD-010, then rerun the complete browser matrix.
 - The suites exercise public demo applications; availability or behavior changes outside this repository can affect results.
-- Legacy learning examples remain in the repository for reference; portfolio CI is scoped to `tests/portfolio`.
+- Legacy learning examples remain in the repository for reference; CI is scoped to `tests/portfolio`.
 - CI artifacts are retained for a limited period (currently 14 days); download reports you need to keep.
 
 ## Engineering principles
