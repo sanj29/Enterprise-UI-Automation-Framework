@@ -142,6 +142,22 @@ To inspect an execution:
 The package metadata currently declares ISC. Review the repository's license file and dependencies before redistribution or commercial reuse.
 
 
+
+## Sample execution report
+
+The Playwright HTML report provides a navigable view of individual test results, grouped by specification. It shows the browser project, test title and ID, source file and line, execution duration, and trace access for failures.
+
+The supplied Chromium report capture demonstrates:
+- Passing cart and checkout scenarios grouped by spec.
+- Individual scenario durations and browser labels.
+- SD-009 and SD-010 visibly failing in the inventory suite, with trace links available for investigation.
+
+The corresponding Chromium CI summary recorded **16 passed / 2 failed out of 18 tests (88.9%)**. The two sorting failures are known follow-up items; the HTML report is evidence of the actual execution, not a claim that the suite is fully green.
+
+[Open the Chromium workflow run and its report artifacts](https://github.com/sanj29/Learn_playwright_with_typescript/actions/runs/47400100610) · [Browse workflow history](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
+
+To inspect the interactive report, download the browser-specific `playwright-<browser>-results` artifact from the workflow run and open `playwright-report/index.html` locally.
+
 ## CI evidence snapshot — Chromium (Node.js 22)
 
 The supplied GitHub Actions job-summary capture for the Chromium job records the following result:
