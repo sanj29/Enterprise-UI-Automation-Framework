@@ -1,6 +1,6 @@
 # Enterprise UI Automation Framework
 
-[![Playwright Portfolio Tests](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/workflows/playwright.yml/badge.svg?branch=master)](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
+[![Playwright Portfolio Tests](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/workflows/playwright.yml/badge.svg?branch=master)](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/workflows/playwright.yml)
 ![Playwright](https://img.shields.io/badge/Playwright-TypeScript-2EAD33?logo=playwright&logoColor=white)
 ![Browsers](https://img.shields.io/badge/Browsers-Chromium%20%7C%20Firefox%20%7C%20WebKit-blue)
 
@@ -8,7 +8,7 @@ A scalable and maintainable UI test automation framework developed using **Playw
 
 The framework provides end-to-end coverage for authentication, product inventory, shopping cart, and checkout workflows, together with HTML and JSON reporting, screenshots, videos, and trace-based failure diagnostics.
 
-**Repository:** [sanj29/Learn_playwright_with_typescript](https://github.com/sanj29/Learn_playwright_with_typescript)
+**Repository:** [sanj29/Enterprise-UI-Automation-Framework](https://github.com/sanj29/Enterprise-UI-Automation-Framework)
 
 ## At a glance
 
@@ -76,7 +76,7 @@ Covers task creation, completion, filtering, and persistence using the public Pl
 **Prerequisites:** Node.js 22+, npm, and Git.
 
 ```bash
-git clone https://github.com/sanj29/Learn_playwright_with_typescript.git
+git clone https://github.com/sanj29/Enterprise-UI-Automation-Framework.git
 cd Learn_playwright_with_typescript
 npm ci
 npx playwright install
@@ -111,11 +111,11 @@ The public SauceDemo credentials are for demonstration only. Do not store privat
 
 ## CI and reports
 
-The [Playwright GitHub Actions workflow](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml) runs separate Chromium, Firefox, and WebKit jobs. Each job installs dependencies, runs an audit and TypeScript check, installs its browser, executes the UI test suite, publishes a job summary, and uploads report artifacts.
+The [Playwright GitHub Actions workflow](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/workflows/playwright.yml) runs separate Chromium, Firefox, and WebKit jobs. Each job installs dependencies, runs an audit and TypeScript check, installs its browser, executes the UI test suite, publishes a job summary, and uploads report artifacts.
 
 To inspect an execution:
 
-1. Open [GitHub Actions runs](https://github.com/sanj29/Learn_playwright_with_typescript/actions).
+1. Open [GitHub Actions runs](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions).
 2. Select a run and open the relevant browser job.
 3. Review the **Playwright test summary** in the job summary.
 4. Download the `playwright-<browser>-results` artifact.
@@ -158,7 +158,7 @@ The supplied Chromium report capture demonstrates:
 
 The corresponding Chromium CI summary recorded **16 passed / 2 failed out of 18 tests (88.9%)**. The two sorting failures are known follow-up items; the HTML report is evidence of the actual execution, not a claim that the suite is fully green.
 
-[Open the Chromium workflow run and its report artifacts](https://github.com/sanj29/Learn_playwright_with_typescript/actions/runs/47400100610) · [Browse workflow history](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
+[Open the Chromium workflow run and its report artifacts](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/runs/47400100610) · [Browse workflow history](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/workflows/playwright.yml)
 
 To inspect the interactive report, download the browser-specific `playwright-<browser>-results` artifact from the workflow run and open `playwright-report/index.html` locally.
 
@@ -178,4 +178,4 @@ The supplied GitHub Actions job-summary capture for the Chromium job records the
 
 The failed cases are SD-009 (sort product names A–Z / Z–A) and SD-010 (sort prices low–high / high–low). Both time out while waiting for the inventory sort control ([data-test="product_sort_container"]) in `pages/saucedemo/InventoryPage.ts`. This is a known issue under investigation, not a passing result.
 
-[Open the source GitHub Actions run](https://github.com/sanj29/Learn_playwright_with_typescript/actions/runs/47400100610) · [Open workflow history](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
+[Open the source GitHub Actions run](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/runs/47400100610) · [Open workflow history](https://github.com/sanj29/Enterprise-UI-Automation-Framework/actions/workflows/playwright.yml)
