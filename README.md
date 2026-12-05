@@ -147,6 +147,8 @@ The package metadata currently declares ISC. Review the repository's license fil
 
 The Playwright HTML report provides a navigable view of individual test results, grouped by specification. It shows the browser project, test title and ID, source file and line, execution duration, and trace access for failures.
 
+The framework supports **Chromium, Firefox, and WebKit** through separate Playwright browser projects in the CI matrix. The screenshot shown in this section is specifically the **Chromium** HTML report, selected as a representative example; it does not imply that the framework supports Chromium only.
+
 The supplied Chromium report capture demonstrates:
 - Passing cart and checkout scenarios grouped by spec.
 - Individual scenario durations and browser labels.
