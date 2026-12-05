@@ -140,3 +140,40 @@ To inspect an execution:
 ## License
 
 The package metadata currently declares ISC. Review the repository's license file and dependencies before redistribution or commercial reuse.
+
+
+
+## Sample execution report
+
+The Playwright HTML report provides a navigable view of individual test results, grouped by specification. It shows the browser project, test title and ID, source file and line, execution duration, and trace access for failures.
+
+The framework supports **Chromium, Firefox, and WebKit** through separate Playwright browser projects in the CI matrix. The screenshot shown in this section is specifically the **Chromium** HTML report, selected as a representative example; it does not imply that the framework supports Chromium only.
+
+The supplied Chromium report capture demonstrates:
+- Passing cart and checkout scenarios grouped by spec.
+- Individual scenario durations and browser labels.
+- SD-009 and SD-010 visibly failing in the inventory suite, with trace links available for investigation.
+
+The corresponding Chromium CI summary recorded **16 passed / 2 failed out of 18 tests (88.9%)**. The two sorting failures are known follow-up items; the HTML report is evidence of the actual execution, not a claim that the suite is fully green.
+
+[Open the Chromium workflow run and its report artifacts](https://github.com/sanj29/Learn_playwright_with_typescript/actions/runs/47400100610) · [Browse workflow history](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
+
+To inspect the interactive report, download the browser-specific `playwright-<browser>-results` artifact from the workflow run and open `playwright-report/index.html` locally.
+
+## CI evidence snapshot — Chromium (Node.js 22)
+
+The supplied GitHub Actions job-summary capture for the Chromium job records the following result:
+
+| Metric | Result |
+|---|---:|
+| Total | 18 |
+| Passed | 16 |
+| Failed | 2 |
+| Skipped | 0 |
+| Flaky | 0 |
+| Pass rate | 88.9% |
+| Test duration | 36.6s |
+
+The failed cases are SD-009 (sort product names A–Z / Z–A) and SD-010 (sort prices low–high / high–low). Both time out while waiting for the inventory sort control ([data-test="product_sort_container"]) in `pages/saucedemo/InventoryPage.ts`. This is a known issue under investigation, not a passing result.
+
+[Open the source GitHub Actions run](https://github.com/sanj29/Learn_playwright_with_typescript/actions/runs/47400100610) · [Open workflow history](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
