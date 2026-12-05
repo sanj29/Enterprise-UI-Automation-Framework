@@ -140,3 +140,22 @@ To inspect an execution:
 ## License
 
 The package metadata currently declares ISC. Review the repository's license file and dependencies before redistribution or commercial reuse.
+
+
+## CI evidence snapshot — Chromium (Node.js 22)
+
+The supplied GitHub Actions job-summary capture for the Chromium job records the following result:
+
+| Metric | Result |
+|---|---:|
+| Total | 18 |
+| Passed | 16 |
+| Failed | 2 |
+| Skipped | 0 |
+| Flaky | 0 |
+| Pass rate | 88.9% |
+| Test duration | 36.6s |
+
+The failed cases are SD-009 (sort product names A–Z / Z–A) and SD-010 (sort prices low–high / high–low). Both time out while waiting for the inventory sort control ([data-test="product_sort_container"]) in `pages/saucedemo/InventoryPage.ts`. This is a known issue under investigation, not a passing result.
+
+[Open the source GitHub Actions run](https://github.com/sanj29/Learn_playwright_with_typescript/actions/runs/47400100610) · [Open workflow history](https://github.com/sanj29/Learn_playwright_with_typescript/actions/workflows/playwright.yml)
